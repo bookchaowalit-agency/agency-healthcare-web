@@ -74,6 +74,7 @@ describe("service flow diagram", () => {
     // React marks text boundaries with <!-- --> comments; compare the text only.
     const html = renderToString(<Home />).replace(/<!-- -->/g, "");
     expect(serviceFlow.nodes).toHaveLength(pseoService.workflow.length);
+    expect(serviceFlow.nodes.every((node) => node.icon)).toBe(true);
     expect(html).toContain('id="flow"');
     expect(html).toContain(esc(serviceFlow.steps[0].text));
     expect(html).toContain("1 / " + serviceFlow.steps.length);
