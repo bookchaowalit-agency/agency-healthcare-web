@@ -12,6 +12,6 @@ export const serviceFlow: FlowSpec = {
   steps: pseoService.workflow.map((text, index): FlowStep =>
     index === 0
       ? { edges: [], nodes: ['step-0'], text }
-      : { edges: [[`step-${index - 1}`, `step-${index}`]], text },
+      : { edges: [[`step-${index - 1}`, `step-${index}`]], text, carry: { icon: icons[index - 1] } },
   ),
 };
