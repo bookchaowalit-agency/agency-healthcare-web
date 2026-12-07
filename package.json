@@ -13,7 +13,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@bookchaowalit/ui-flow-diagram": "github:bookchaowalit/ui-flow-diagram#v0.3.0",
+    "@bookchaowalit/ui-flow-diagram": "github:bookchaowalit/ui-flow-diagram#v0.4.0",
     "@lucide/icons": "1.88.0",
     "@sentry/nextjs": "^11.12.0",
     "next": "16.4.5",
