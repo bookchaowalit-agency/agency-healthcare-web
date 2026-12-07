@@ -4,6 +4,9 @@ import { LangText } from '@/components/lang-text';
 import SiteLinks, { portfolioHref } from '@/components/site-links';
 import { type AgencyStatus, readinessCopy } from '@/lib/readiness';
 import { site } from '@/lib/site';
+import { serviceFlow } from '@/lib/service-flow';
+import { FlowDiagram } from '@bookchaowalit/ui-flow-diagram';
+import '@bookchaowalit/ui-flow-diagram/styles.css';
 
 function Artifact() {
   const labels = site.scope.slice(0, 4);
@@ -97,6 +100,15 @@ export default function HomePage() {
             <div className="register-row"><span>fit ตอนนี้</span><p>{site.fit}</p></div>
           </div>
         </section>
+
+        <section id="flow" className="flow-section" aria-labelledby="flow-title">
+
+          <h2 id="flow-title">ขั้นตอนทำงาน</h2>
+
+          <FlowDiagram spec={serviceFlow} ariaLabel={`${site.offer}: ${pseoService.workflow.join(' → ')}`} />
+
+        </section>
+
 
         <section id="readiness" className="readiness-section">
           <div><h2>สถานะที่พูดได้ตรง ๆ</h2><p>หน้าเว็บนี้ใช้สำหรับ showcase และ message testing เท่านั้น ยังไม่มี lead form หรือการรับข้อมูลลูกค้า</p></div>

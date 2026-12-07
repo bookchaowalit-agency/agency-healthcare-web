@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import NotFound from "@/app/not-found";
 import ServicesPage from "@/app/services/page";
 import Home from "@/app/page";
+import { serviceFlow } from "@/lib/service-flow";
 import ServicePage from "@/app/services/[slug]/page";
 import { pseoService } from "@/lib/pseo";
 import { site } from "@/lib/site";
@@ -65,5 +66,16 @@ describe("root layout", () => {
     expect(html).toContain('lang="th"');
     expect(html).toContain('href="#main-content"');
     expect(html).toContain("<p>child</p>");
+  });
+});
+
+describe("service flow diagram", () => {
+  it("renders one box per workflow step and the first caption", () => {
+    // React marks text boundaries with <!-- --> comments; compare the text only.
+    const html = renderToString(<Home />).replace(/<!-- -->/g, "");
+    expect(serviceFlow.nodes).toHaveLength(pseoService.workflow.length);
+    expect(html).toContain('id="flow"');
+    expect(html).toContain(esc(serviceFlow.steps[0].text));
+    expect(html).toContain("1 / " + serviceFlow.steps.length);
   });
 });
