@@ -73,7 +73,6 @@ export default function HomePage() {
             {/* No portfolio link here: the readiness note below holds the page's one link to it (pSEO plan). */}
             {locked ? <p className="locked-note">{site.fit}</p> : null}
             <Link className="pseo-home-link" href={servicePath}>ดู service page <span aria-hidden="true">↗</span></Link>
-            <div className="hero-meta"><span lang="en">{site.design.material}</span><span>showcase / {site.stage}</span></div>
           </div>
           <div className="hero-art">
             <Artifact />
