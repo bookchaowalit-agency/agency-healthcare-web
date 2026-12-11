@@ -20,4 +20,25 @@ Artifact ใช้ geometry ที่อธิบายภาษาของ ver
 
 ## Quality floor
 
-รักษา Thai glyphs ด้วย Noto Sans Thai/Noto Serif Thai, visible focus, skip link, 390px responsive layout, reduced-motion behavior และ contrast ที่อ่านได้จริง ห้ามเติม client claims, testimonials, pricing, credentials, lead form หรือ backend โดยไม่มี approval และ evidence
+ใช้ design floor 1.0.0 ตาม [ADR-0007](https://github.com/bookchaowalit/architecture-docs/blob/main/docs/architecture/decisions/ADR-0007-central-design-floor-and-tokens.md) (WCAG 2.2 AA): Noto Sans Thai/Noto Serif Thai, ข้อความไทยไม่ใช้ letter-spacing ติดลบ, line-height ของ body ไทย ≥ 1.6 และ heading ≥ 1.3, visible focus, skip link, target ≥ 24px, ไม่มี horizontal scroll ที่ 320/375/390/768/1440 และ reduced-motion ตรวจด้วย `design-floor.json` + `check.mjs` ส่วนแถวที่ต้องตรวจด้วยคนต้อง sign off ใน ux-review
+
+Content policy ยังอยู่ที่นี่ ไม่ได้อยู่ใน floor: ห้ามเติม client claims, testimonials, pricing, credentials, lead form หรือ backend โดยไม่มี approval และ evidence
+
+## Tokens
+
+Vendored `app/design-floor/tokens.css` (header `css-vars` 1.0.0, แก้ไม่ได้) ค่าของ visual world นี้อยู่ใน `app/app-theme.css`:
+
+| Token | ค่า | หมายเหตุ |
+|---|---|---|
+| `--color-bg` | `#f3f8f6` | พื้นหลัง (`--bg`) |
+| `--color-surface` | `#dceee8` | panel (`--panel`) |
+| `--color-fg` | `#173e3d` | ตัวอักษรหลัก (`--ink`) 10.91:1 บนพื้นหลัง |
+| `--color-fg-muted` | `#4f6d6b` | ตัวอักษรรอง (`--muted`) 5.24:1 บนพื้นหลัง, 4.67:1 บน panel |
+| `--color-accent` | `#e66b5b` | สีเน้น (`--accent`) |
+| `--color-accent-fg` | `#173e3d` | ตัวอักษรบนพื้นสีเน้น 3.69:1 (ยังไม่มีหน้าไหนใช้) |
+| `--color-border` | `#b5d1cb` | เส้น (`--line`) |
+| `--color-focus` | `#173e3d` | focus ring ใช้ `--ink` ตาม ux-floor.css, 10.91:1 บนพื้นหลัง (เกณฑ์ ≥ 3:1) |
+| `--font-sans` / `--font-serif` | Noto Sans Thai / Noto Serif Thai ผ่าน `next/font/local` | |
+| `--font-mono` | SFMono / Consolas / Liberation Mono / monospace ของระบบ แล้วต่อด้วย Noto Sans Thai | ตัวไทยในป้าย mono ใช้ Noto เมื่อ monospace ของระบบไม่มีตัวไทย ซึ่งเป็นกรณีปกติ |
+
+Dark mode: ไม่มี (visual world นี้มีธีมเดียว) Waivers: ไม่มี
