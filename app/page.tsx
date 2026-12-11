@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { pseoService } from '@/lib/pseo';
+import { BrandMark, HeroArt } from '@/components/identity';
 import { LangText } from '@/components/lang-text';
 import SiteLinks, { portfolioHref } from '@/components/site-links';
 import { type AgencyStatus, readinessCopy } from '@/lib/readiness';
@@ -14,9 +15,6 @@ import '@bookchaowalit/ui-flow-diagram/styles.css';
 
 const pad = (value: number) => String(value).padStart(2, '0');
 
-function Artifact() {
-  return <div className="artifact artifact-clinical" aria-hidden="true"><div className="clinical-pulse"><i /><i /><i /><i /><i /></div><strong>SAFETY FIRST / EVIDENCE NEXT</strong><small>qualified review boundary</small></div>;
-}
 
 function PulseLine() {
   return (
@@ -45,7 +43,7 @@ export default function HomePage() {
     <div className={`site-shell archetype-${site.design.archetype} chart-page`} data-site={site.slug}>
       <header className="site-header chart-header">
         <a className="brand" href="#top">
-          <span className="brand-mark" aria-hidden="true">{pad(site.number)}</span>
+          <BrandMark />
           <span><strong>{site.name}</strong><small>{site.thaiName}</small></span>
         </a>
         <nav aria-label="เมนูหลัก"><a href="#offer">ขอบเขต</a><a href="#readiness">ความพร้อม</a><Link href={servicePath}>บริการ</Link></nav>
@@ -73,7 +71,7 @@ export default function HomePage() {
               <Link className="pseo-home-link" href={servicePath}>ดู service page <span aria-hidden="true">↗</span></Link>
             </div>
             <div className="chart-vitals">
-              <Artifact />
+              <HeroArt />
               <p className="artifact-caption" lang="en">{site.design.artifactCaption}</p>
             </div>
           </div>
