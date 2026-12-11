@@ -8,6 +8,17 @@
 
 หน้าแรกเริ่มด้วย promise ที่อธิบายการตัดสินใจที่ช่วยได้ ต่อด้วย thesis, working artifact, buyer/offer/status signal และ CTA ไปยัง scope ที่มีจริง
 
+## Page structure
+
+หน้าแรกเป็น **patient chart** (ไม่ใช่โครงหน้าเดียวกับอีก 11 vertical): แถบ chart band → hero → แท็บ chart ซ้อนกันคั่นด้วยเส้นชีพจร → กล่อง review boundary
+
+- **Chart band** (บนสุด): ช่อง `CHART 10` + สำหรับใคร (buyer) / เริ่มจาก (offer) / สถานะ (readiness label) เป็น field ของ chart (`<dl>`)
+- **Hero**: promise (h1), thesis, CTA, ป้ายยังไม่เปิดรับงาน + fit, ลิงก์ service page; artifact ชีพจรอยู่ในกรอบ vitals ด้านขวา
+- **TAB 01** โจทย์ (problem) · **TAB 02** offer + offerDetail พร้อมช่อง chart: scope เป็นรายการ order `02.1–02.4`, asset, fit · **TAB 03** ขั้นตอนทำงาน (FlowDiagram)
+- เส้นชีพจร (SVG, `aria-hidden`) คั่นระหว่างแท็บ
+- **Readiness** เป็นกล่องเส้นประ `REVIEW BOUNDARY`: หัวข้อ + ข้อความไม่มีแบบฟอร์ม และการ์ด readiness พร้อมลิงก์ portfolio
+- Footer แบบท้าย chart; CSS อยู่ใต้ `.chart-page` ใน `app/globals.css` หน้า service ไม่เปลี่ยน
+
 ## Signature artifact
 
 A readiness map for regulated work — never a clinical service or health-data intake.
