@@ -1,0 +1,22 @@
+/*
+ * Healthcare visual world (quiet white / teal / coral signal), expressed in the design-floor token names.
+ * Loaded after design-floor/tokens.css, which stays an unchanged copy (ADR-0007).
+ */
+
+:root {
+  --color-bg: #f3f8f6;
+  --color-surface: #dceee8;
+  --color-fg: #173e3d;
+  --color-fg-muted: #4f6d6b;
+  --color-accent: #e66b5b;
+  --color-accent-fg: #173e3d;
+  --color-border: #b5d1cb;
+  --color-focus: #173e3d; /* the focus ring is --ink: ux-floor.css falls back to it */
+
+  /* next/font/local exposes the renamed Noto faces as these variables. */
+  --font-sans: var(--font-sans-thai), Arial, sans-serif;
+  --font-serif: var(--font-serif-thai), Georgia, "Times New Roman", serif;
+  /* The original mono stack for Latin; Thai glyphs the monospace font lacks fall through to the Thai face
+     after it, not to an OS font. */
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace, var(--font-sans-thai);
+}
