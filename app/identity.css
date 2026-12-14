@@ -6,6 +6,8 @@
  */
 
 :root { --teal: #185052; --coral: #e66b5b; --coral-text: #b3402f; /* 5.3:1 on --bg */ }
+/* Hover text on the shared nav and main button uses the readable coral (ux-floor.css). */
+.chart-page { --accent-text: var(--coral-text); }
 
 /* Mark: teal cross with a coral pulse trace through it. */
 .hc-mark { flex: none; width: 44px; height: 44px; padding: 0; background: none; border: 0; border-radius: 0; }
