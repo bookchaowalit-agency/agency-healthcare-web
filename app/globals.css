@@ -278,7 +278,10 @@ a { color: inherit; }
 .chart-orders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 18px; margin: 10px 0 0; padding: 0; list-style: none; }
 .chart-orders li { display: flex; align-items: baseline; gap: 10px; padding: 8px 0; border-top: 1px dashed var(--line); font-family: var(--display); font-size: 19px; font-weight: 600; line-height: 1.6; overflow-wrap: anywhere; }
 .chart-orders b { flex: none; color: var(--muted); font-family: var(--mono); font-size: 12px; font-weight: 400; }
-.chart-tab-flow .chart-tab-body { display: flex; flex-direction: column; gap: 18px; }
+.chart-tab-flow .chart-tab-body { display: flex; flex-direction: column; gap: 18px; container-type: inline-size; }
+/* The diagram turns vertical below 600px of its own width, which the tab padding reaches on wider screens too:
+   follow the container, so the fixed 200px height applies only to the wide layout. */
+@container (max-width: 599.98px) { .site-shell .flow-section .fd-fig { height: 520px; } }
 .chart-page .flow-section { padding: 0; border-bottom: 0; }
 .chart-review { position: relative; margin-top: 18px; padding: clamp(30px, 4vw, 52px) clamp(22px, 4vw, 52px) clamp(24px, 4vw, 44px); border: 2px dashed var(--muted); border-radius: 20px; }
 .chart-review-tag { position: absolute; top: -14px; left: 24px; margin: 0; padding: 0 10px; color: var(--ink); background: var(--bg); font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: .08em; line-height: 26px; }
