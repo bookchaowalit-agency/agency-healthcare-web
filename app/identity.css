@@ -1,8 +1,8 @@
 /*
  * Identity layer (2026-12-11, DESIGN.md "Identity"). Loaded last.
  * Healthcare is a clinical chart: chart-cross mark, chart paper behind the tabs (not plain white
- * rounded cards), a teal pill button with a coral pulse dot, ward-tab navigation, and headings
- * that start with a pulse trace. Coral stays a line/shape colour; coral text uses --coral-text.
+ * rounded cards) and headings that start with a pulse trace. The header navigation and the
+ * main button keep the shared design-floor look. Coral stays a line/shape colour; coral text uses --coral-text.
  */
 
 :root { --teal: #185052; --coral: #e66b5b; --coral-text: #b3402f; /* 5.3:1 on --bg */ }
@@ -12,20 +12,6 @@
 .hc-mark-cross { fill: var(--teal); }
 .hc-mark-pulse { fill: none; stroke: var(--coral); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .chart-page .brand-mark.hc-mark, .chart-page .hc-mark { border-radius: 0; }
-
-/* Header: ward tabs. */
-.chart-header { padding-top: 14px; padding-bottom: 0; align-items: flex-end; }
-.chart-header .brand { padding-bottom: 12px; }
-.chart-page .site-header nav { gap: 6px; }
-.chart-page .site-header nav a { padding: 0 18px; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-bottom: 0; border-radius: 10px 10px 0 0; font-weight: 600; }
-.chart-page .site-header nav a:hover { color: #fff; background: var(--teal); text-decoration: none; }
-.chart-page .chart-main { border-top: 3px solid var(--teal); padding-top: 22px; }
-
-/* Button: teal pill with a pulse dot. */
-.chart-page .primary-link { gap: 12px; padding: 12px 22px 12px 16px; color: #fff; background: var(--teal); border: 0; border-radius: 999px; }
-.chart-page .primary-link::before { width: 10px; height: 10px; background: var(--coral); border-radius: 50%; box-shadow: 0 0 0 4px rgba(230, 107, 91, .3); content: ''; }
-.chart-page .primary-link:hover { color: #fff; background: #0f3b3d; }
-.chart-page .primary-link:focus-visible { outline-color: var(--ink); }
 
 /* Chart band: a printed chart header strip instead of a rounded card. */
 .chart-band { border-radius: 4px; border-top: 6px solid var(--teal); }
@@ -70,8 +56,6 @@
 .chart-footer { padding-top: 22px; border-top: 3px solid var(--teal); }
 
 @media (max-width: 650px) {
-  .chart-header { align-items: flex-start; }
-  .chart-page .site-header nav a { padding: 0 12px; }
   .chart-tab-body { padding-left: 44px; background-image: linear-gradient(90deg, transparent 23px, rgba(230, 107, 91, .55) 23px, rgba(230, 107, 91, .55) 25px, transparent 25px), linear-gradient(rgba(181, 209, 203, .35) 1px, transparent 1px); }
   .hc-art text { display: none; }
 }
