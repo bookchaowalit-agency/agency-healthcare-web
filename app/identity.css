@@ -1,0 +1,63 @@
+/*
+ * Identity layer (2026-12-11, DESIGN.md "Identity"). Loaded last.
+ * Healthcare is a clinical chart: chart-cross mark, chart paper behind the tabs (not plain white
+ * rounded cards) and headings that start with a pulse trace. The header navigation and the
+ * main button keep the shared design-floor look. Coral stays a line/shape colour; coral text uses --coral-text.
+ */
+
+:root { --teal: #185052; --coral: #e66b5b; --coral-text: #b3402f; /* 5.3:1 on --bg */ }
+/* Hover text on the shared nav and main button uses the readable coral (ux-floor.css). */
+.chart-page { --accent-text: var(--coral-text); }
+
+/* Mark: teal cross with a coral pulse trace through it. */
+.hc-mark { flex: none; width: 44px; height: 44px; padding: 0; background: none; border: 0; border-radius: 0; }
+.hc-mark-cross { fill: var(--teal); }
+.hc-mark-pulse { fill: none; stroke: var(--coral); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.chart-page .brand-mark.hc-mark, .chart-page .hc-mark { border-radius: 0; }
+
+/* Chart band: a printed chart header strip instead of a rounded card. */
+.chart-band { border-radius: 4px; border-top: 6px solid var(--teal); }
+.chart-band .chart-band-id { background: var(--teal); }
+
+/* Hero art: the clipboard. */
+.chart-vitals { padding: 0; background: transparent; border: 0; border-radius: 0; }
+.hc-art svg { display: block; width: 100%; height: auto; }
+.hc-board { fill: var(--teal); }
+.hc-sheet { fill: #ffffff; }
+.hc-clip { fill: #9fb9b4; stroke: var(--teal); stroke-width: 2; }
+.hc-clip-hole { fill: var(--teal); }
+.hc-grid { stroke: #f4c9c2; stroke-width: .7; }
+.hc-grid-major { stroke: #eaa79c; stroke-width: 1.1; }
+.hc-trace { fill: none; stroke: var(--teal); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+.hc-label { fill: var(--muted); font-family: var(--mono); font-size: 13px; letter-spacing: .06em; }
+.hc-label-accent { fill: var(--coral-text); font-weight: 700; }
+.hc-text { fill: var(--ink); font-family: var(--sans); font-size: 16px; font-weight: 600; }
+.hc-box { fill: var(--panel); stroke: var(--teal); stroke-width: 1.5; }
+.hc-tick { fill: none; stroke: var(--coral); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.hc-rule { stroke: var(--line); stroke-dasharray: 3 3; }
+.hc-boundary { fill: #f6fbf9; stroke: var(--muted); stroke-width: 1.6; stroke-dasharray: 7 5; }
+.hc-boundary-gap { fill: #ffffff; }
+.hc-shield { fill: var(--panel); stroke: var(--teal); stroke-width: 2.4; }
+.hc-shield-tick { fill: none; stroke: var(--coral); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.hc-dot { fill: var(--coral); }
+
+/* Tabs: chart paper with a red margin line, squarer corners. */
+.chart-tab-label { border-radius: 6px 6px 0 0; color: #fff; background: var(--teal); border-color: var(--teal); }
+.chart-tab-label span { color: #cfe5e0; }
+.chart-tab-body { border-radius: 0 6px 6px 6px; border-top: 3px solid var(--teal); background-color: #ffffff; background-image: linear-gradient(90deg, transparent 31px, rgba(230, 107, 91, .55) 31px, rgba(230, 107, 91, .55) 33px, transparent 33px), linear-gradient(rgba(181, 209, 203, .35) 1px, transparent 1px); background-size: 100% 100%, 100% 28px; padding-left: clamp(48px, 5vw, 72px); }
+.chart-field { border-radius: 4px; }
+
+/* Section headings: each opens with a pulse trace. */
+.chart-tab h2, .chart-review h2 { position: relative; padding-top: 26px; }
+.chart-tab h2::before, .chart-review h2::before { position: absolute; top: 0; left: 0; width: 72px; height: 18px; background: var(--coral); content: ''; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 18'%3E%3Cpolyline points='0,10 22,10 27,3 33,16 38,8 42,10 72,10' fill='none' stroke='black' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 18'%3E%3Cpolyline points='0,10 22,10 27,3 33,16 38,8 42,10 72,10' fill='none' stroke='black' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat; }
+
+/* Review boundary and footer. */
+.chart-review { border-radius: 6px; }
+.chart-review-tag { color: var(--coral-text); }
+.chart-review .readiness-note { border-radius: 6px; }
+.chart-footer { padding-top: 22px; border-top: 3px solid var(--teal); }
+
+@media (max-width: 650px) {
+  .chart-tab-body { padding-left: 44px; background-image: linear-gradient(90deg, transparent 23px, rgba(230, 107, 91, .55) 23px, rgba(230, 107, 91, .55) 25px, transparent 25px), linear-gradient(rgba(181, 209, 203, .35) 1px, transparent 1px); }
+  .hc-art text { display: none; }
+}
