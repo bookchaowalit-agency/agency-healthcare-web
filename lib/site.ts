@@ -3,20 +3,27 @@ export const site = {
   "slug": "healthcare",
   "name": "Healthcare",
   "thaiName": "สุขภาพและการแพทย์",
-  "buyer": "Healthcare operator, provider และ medtech founder",
-  "promise": "เชื่อมระบบ บุคลากร เทคโนโลยี และหลักฐานในงานสุขภาพที่มีความเสี่ยงสูง",
-  "problem": "ระบบสุขภาพต้องประสานคน ข้อมูล เทคโนโลยี และข้อกำกับที่มีความเสี่ยงสูง",
-  "offer": "Health and medtech readiness map (future)",
-  "offerDetail": "วางแผนระบบและ evidence boundary ผ่านผู้เชี่ยวชาญที่มีคุณสมบัติและใบอนุญาตเหมาะสม",
-  "fit": "หน้า portfolio สำหรับงานอนาคต ยังไม่ให้บริการทางการแพทย์หรือรับข้อมูลสุขภาพ",
-  "cta": "ดู future capability",
+  "buyer": "ผู้บริหารกิจการสุขภาพ สถานพยาบาล และผู้ก่อตั้งธุรกิจเครื่องมือแพทย์",
+  "promise": "รู้ว่าโครงการสุขภาพของคุณยังขาดอะไร และเรื่องไหนต้องถามผู้เชี่ยวชาญ",
+  "problem": "งานสุขภาพต้องประสานคน ข้อมูล เทคโนโลยี และข้อกำกับ ซึ่งมีความเสี่ยงสูง",
+  "offer": "แผนความพร้อมโครงการสุขภาพและเครื่องมือแพทย์ (แผนในอนาคต)",
+  "offerDetail": "วางแผนระบบ และแยกว่าเรื่องไหนต้องให้ผู้เชี่ยวชาญที่มีคุณสมบัติและใบอนุญาตตรวจ",
+  "fit": "เป็นงานที่วางแผนไว้ในอนาคต ยังไม่ให้บริการทางการแพทย์และไม่รับข้อมูลสุขภาพ",
+  "cta": "ดูแนวคิดบริการ",
   "scope": [
     "Health services",
     "Medtech",
     "Clinical infrastructure",
     "Health data"
   ],
-  "asset": "Health network · regulated data · care infrastructure",
+  // Thai wording for the pages. `scope` above stays ASCII: the social card font has no Thai glyphs.
+  "scopeLabels": [
+    "บริการสุขภาพ",
+    "เครื่องมือแพทย์",
+    "โครงสร้างพื้นฐานทางคลินิก",
+    "ข้อมูลสุขภาพ"
+  ],
+  "asset": "เครือข่ายด้านสุขภาพ ข้อมูลที่มีกฎคุ้มครอง และโครงสร้างพื้นฐานการดูแลรักษา",
   "stage": "P3",
   "status": "locked",
   "design": {
@@ -26,8 +33,8 @@ export const site = {
     "motif": "clinical",
     "world": "Clinical readiness surface",
     "material": "quiet white / teal / coral signal",
-    "thesis": "เชื่อมระบบ คน เทคโนโลยี และ evidence โดยให้ safety และ qualified review นำทาง",
-    "artifactCaption": "A readiness map for regulated work — never a clinical service or health-data intake.",
+    "thesis": "ดูระบบ คน เทคโนโลยี และหลักฐานไปพร้อมกัน โดยให้ความปลอดภัยและการตรวจของผู้มีคุณสมบัตินำ",
+    "artifactCaption": "ภาพแนวคิดแผนความพร้อมสำหรับงานที่มีกฎกำกับ ไม่ใช่บริการทางคลินิก และไม่รับข้อมูลสุขภาพ",
     "colors": {
       "bg": "#f3f8f6",
       "ink": "#173e3d",
