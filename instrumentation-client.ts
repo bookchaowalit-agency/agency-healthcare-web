@@ -1,3 +1,4 @@
-import { startReporting } from '@/lib/sentry-late';
+import * as Sentry from "@sentry/nextjs";
+import { sentryOptions } from "@/lib/sentry";
 
-startReporting(process.env.NEXT_PUBLIC_SENTRY_DSN);
+Sentry.init(sentryOptions(process.env.NEXT_PUBLIC_SENTRY_DSN));
