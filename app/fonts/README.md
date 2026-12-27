@@ -51,3 +51,25 @@ To update, choose a new official commit, download both TTFs and their OFL files,
 verify licenses, repeat the lossless conversion and round-trip checks, update
 these checksums, and run the static build without a Google Fonts response. The
 showcase generator and migration copy this four-file package to each new site.
+
+## Smaller files (2026-12-28)
+
+The two files here are made from the lossless ones described above. They keep every character, glyph and layout
+feature, but only what the site uses of the axes: weight 400 to 700 and the normal width. 241,352 -> 78,636 bytes.
+Text at 400, 500, 600 and 700 in 16 and 48 px was compared as pictures: the same line heights, and at most 0.014%
+of the pixels differ by more than 16 of 255.
+
+| File | SHA-256 |
+| --- | --- |
+| `NotoSansThai-Variable.woff2` | `d9b05c1328d22b893551e7d0a9dd5cdd22e1b11d6a1e85005528e4ee4922d9db` |
+| `NotoSerifThai-Variable.woff2` | `fd32b2f01d346f716904a58fec81ae5c5f6bd4a0d27becf2de571b69058ea01d` |
+
+```python
+from fontTools.ttLib import TTFont  # fonttools 4.67.0, brotli
+from fontTools.varLib import instancer
+font = instancer.instantiateVariableFont(TTFont(source, recalcTimestamp=False), {'wdth': 100, 'wght': (400, 400, 700)})
+font.flavor = 'woff2'
+font.save(output)
+```
+
+A site that needs another weight or width takes the lossless files again.
