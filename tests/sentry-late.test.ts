@@ -30,15 +30,29 @@ describe('the error reporter that loads after the page', () => {
   });
 
   it('listens for errors nobody caught until Sentry does it itself', async () => {
-    const { loadReporter, startReporting } = await late();
+    const { startReporting } = await late();
     const add = vi.spyOn(page, 'addEventListener'), remove = vi.spyOn(page, 'removeEventListener');
     startReporting(DSN);
     expect(add.mock.calls.map(([type]) => type)).toEqual(expect.arrayContaining(['error', 'unhandledrejection']));
     const lost = new Error('lost');
     page.dispatchEvent(Object.assign(new Event('error'), { error: lost }));
-    await loadReporter(DSN);
-    expect(sentry.captureException).toHaveBeenCalledWith(lost, { mechanism: { handled: false, type: 'early' } });
+    // The first error does not wait for the page to be idle.
+    await vi.waitFor(() => expect(sentry.captureException).toHaveBeenCalledWith(lost, { mechanism: { handled: false, type: 'early' } }));
+    expect(sentry.init).toHaveBeenCalledTimes(1);
     expect(remove.mock.calls.map(([type]) => type)).toEqual(expect.arrayContaining(['error', 'unhandledrejection']));
+  });
+
+  it('tries again when the connection is back', async () => {
+    sentry.init.mockImplementationOnce(() => { throw new Error('offline'); });
+    const { reportError, startReporting } = await late();
+    const add = vi.spyOn(page, 'addEventListener');
+    startReporting(DSN);
+    const kept = new Error('kept');
+    reportError(kept);
+    await vi.waitFor(() => expect(add.mock.calls.map(([type]) => type)).toContain('online'));
+    expect(sentry.captureException).not.toHaveBeenCalled();
+    page.dispatchEvent(new Event('online'));
+    await vi.waitFor(() => expect(sentry.captureException).toHaveBeenCalledTimes(1));
   });
 
   it('does nothing without an address to send to, and keeps no more than 20', async () => {
