@@ -15,7 +15,7 @@ export function BrandMark({ className = 'brand-mark' }: { className?: string }) 
 }
 
 export function HeroArt() {
-  const scope = site.scope.slice(0, 4);
+  const scope = site.scopeLabels.slice(0, 4);
   const gridX = Array.from({ length: 21 }, (_, index) => 40 + index * 20);
   const gridY = Array.from({ length: 6 }, (_, index) => 60 + index * 20);
   return (
@@ -44,11 +44,13 @@ export function HeroArt() {
         ))}
 
         {/* Review boundary: a dashed box with the qualified-review shield. */}
+        <g className="hc-review">
         <rect x="292" y="200" width="188" height="152" rx="10" className="hc-boundary" />
         <rect x="304" y="190" width="132" height="22" className="hc-boundary-gap" />
         <text x="310" y="206" className="hc-label hc-label-accent">REVIEW BOUNDARY</text>
         <path d="M386 232 l34 12 v26 c0 22 -16 36 -34 44 c-18 -8 -34 -22 -34 -44 v-26 Z" className="hc-shield" />
         <path d="M371 276 l10 10 20 -24" className="hc-shield-tick" />
+        </g>
 
         <path d="M40 392 H480" className="hc-rule" />
         <text x="40" y="420" className="hc-label">qualified review boundary</text>

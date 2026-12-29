@@ -21,30 +21,30 @@ export type PseoService = Readonly<{
 export const pseoService: PseoService = {
   "kind": "service",
   "slug": "health-medtech-readiness-map",
-  "name": "Health and medtech readiness map (future)",
-  "title": "Health & Medtech Readiness Map สำหรับระบบที่มีความเสี่ยงสูง",
-  "description": "วางแผนระบบและ evidence boundary ผ่านผู้เชี่ยวชาญที่มีคุณสมบัติและใบอนุญาตเหมาะสม",
-  "intent": "ต้องการจัดระบบ คน ข้อมูล และ evidence ของ health หรือ medtech use case ก่อนพัฒนาและขอคำปรึกษาเฉพาะทาง",
-  "buyer": "Healthcare operator, provider และ medtech founder",
-  "context": "เป็น future capability สำหรับ readiness map ไม่ใช่บริการทางการแพทย์ การวินิจฉัย หรือการรับข้อมูลสุขภาพ",
+  "name": "แผนความพร้อมโครงการสุขภาพและเครื่องมือแพทย์ (แผนในอนาคต)",
+  "title": "แผนความพร้อมโครงการสุขภาพและเครื่องมือแพทย์ ก่อนเริ่มพัฒนา",
+  "description": "วางแผนระบบ และแยกว่าเรื่องไหนต้องให้ผู้เชี่ยวชาญที่มีคุณสมบัติและใบอนุญาตตรวจ",
+  "intent": "ต้องการจัดเรื่องระบบ คน ข้อมูล และหลักฐานของโครงการ ก่อนพัฒนาและก่อนปรึกษาผู้เชี่ยวชาญ",
+  "buyer": "ผู้บริหารกิจการสุขภาพ สถานพยาบาล และผู้ก่อตั้งธุรกิจเครื่องมือแพทย์",
+  "context": "เป็นบริการที่วางแผนไว้ในอนาคต ไม่ใช่บริการทางการแพทย์ ไม่วินิจฉัยโรค และไม่รับข้อมูลสุขภาพ",
   "workflow": [
-    "กำหนด use case, care context และผู้รับผิดชอบ",
-    "แยก health data, safety, privacy และ clinical question",
-    "ทำ evidence และ specialist handoff map",
-    "จัด readiness backlog ก่อนเริ่ม pilot ที่ได้รับอนุญาต"
+    "กำหนดว่าจะใช้ทำอะไร ใช้กับการดูแลแบบไหน และใครรับผิดชอบ",
+    "แยกคำถามเรื่องข้อมูลสุขภาพ ความปลอดภัย ความเป็นส่วนตัว และทางคลินิก",
+    "ทำรายการหลักฐาน และระบุว่าเรื่องไหนส่งต่อผู้เชี่ยวชาญด้านใด",
+    "เรียงสิ่งที่ต้องทำก่อนเริ่มทดลองใช้ที่ได้รับอนุญาต"
   ],
   "deliverables": [
-    "use-case และ data boundary",
-    "risk/evidence register",
-    "clinical, privacy และ security handoff brief",
-    "readiness backlog และ sign-off checklist"
+    "ขอบเขตการใช้งานและข้อมูล",
+    "ทะเบียนความเสี่ยงและหลักฐาน",
+    "สรุปคำถามส่งผู้เชี่ยวชาญด้านคลินิก ความเป็นส่วนตัว และความปลอดภัย",
+    "รายการสิ่งที่ต้องทำและรายการลงนามรับรองก่อนเริ่ม"
   ],
   "evidence": [
-    "ไม่ให้คำแนะนำทางการแพทย์หรืออ้าง clinical outcome",
-    "ไม่เก็บ health data หรือ patient information ใน public site",
-    "งาน regulated ต้องมีผู้เชี่ยวชาญและการอนุญาตตามกฎหมาย"
+    "ไม่ให้คำแนะนำทางการแพทย์ และไม่อ้างผลการรักษา",
+    "ไม่เก็บข้อมูลสุขภาพหรือข้อมูลผู้ป่วยในเว็บสาธารณะ",
+    "งานที่มีกฎกำกับต้องมีผู้เชี่ยวชาญและได้รับอนุญาตตามกฎหมาย"
   ],
-  "readiness": "ต้องมี healthcare lead, qualified clinical/privacy reviewer, consent และ secure data boundary ก่อนเปิด inquiry",
+  "readiness": "ก่อนเปิดรับงาน ต้องมีผู้นำด้านสุขภาพ ผู้ตรวจด้านคลินิกและความเป็นส่วนตัวที่มีคุณสมบัติ ระบบขอความยินยอม และขอบเขตข้อมูลที่ปลอดภัย",
   "agencySlug": "healthcare",
   "agencyName": "Healthcare",
   "agencyThaiName": "สุขภาพและการแพทย์",
