@@ -111,3 +111,6 @@ html { scroll-padding-top: 24px; }
 @media (forced-colors: active) {
   .primary-link, .status-badge { border-color: CanvasText; }
 }
+
+/* Thai copy takes no extra letter spacing. */
+.artifact-caption, .pseo-footer, .pseo-eyebrow { letter-spacing: normal; }

@@ -51,7 +51,7 @@ export default function HomePage() {
 
       <main id="main-content" className="site-main chart-main">
         <section id="top" className="chart-intake" aria-labelledby="chart-title">
-          <dl className="chart-band" aria-label="ขอบเขตของ vertical">
+          <dl className="chart-band" aria-label="ข้อมูลโดยย่อ">
             <div className="chart-band-id"><dt>CHART</dt><dd>{pad(site.number)}</dd></div>
             <div><dt>สำหรับใคร</dt><dd><LangText text={site.buyer} /></dd></div>
             <div><dt>เริ่มจาก</dt><dd><LangText text={site.offer} /></dd></div>
@@ -67,12 +67,12 @@ export default function HomePage() {
                 {locked ? <span className="status-badge">ยังไม่เปิดรับงาน</span> : null}
               </div>
               {/* No portfolio link here: the readiness note below holds the page's one link to it (pSEO plan). */}
-              {locked ? <p className="locked-note">{site.fit}</p> : null}
-              <Link className="pseo-home-link" href={servicePath}>ดู service page <span aria-hidden="true">↗</span></Link>
+              {locked ? <p className="locked-note"><LangText text={site.fit} /></p> : null}
+              <Link className="pseo-home-link" href={servicePath}>ดูรายละเอียดบริการ <span aria-hidden="true">↗</span></Link>
             </div>
             <div className="chart-vitals">
               <HeroArt />
-              <p className="artifact-caption" lang="en">{site.design.artifactCaption}</p>
+              <p className="artifact-caption"><LangText text={site.design.artifactCaption} /></p>
             </div>
           </div>
         </section>
@@ -80,8 +80,8 @@ export default function HomePage() {
         <PulseLine />
 
         <ChartTab tab={1} labelledBy="problem-title" className="chart-tab-story">
-          <h2 id="problem-title">โจทย์ที่ต้องทำให้เห็นชัด</h2>
-          <p className="chart-story">{site.problem}</p>
+          <h2 id="problem-title">โจทย์ของคุณ</h2>
+          <p className="chart-story"><LangText text={site.problem} /></p>
         </ChartTab>
 
         <PulseLine />
@@ -90,18 +90,18 @@ export default function HomePage() {
           <div className="chart-offer-intro"><h2 id="offer-title"><LangText text={site.offer} /></h2><p><LangText text={site.offerDetail} /></p></div>
           <div className="chart-fields">
             <div className="chart-field chart-field-wide">
-              <span className="chart-field-label">ขอบเขตตั้งต้น</span>
-              <ol className="chart-orders">{site.scope.map((item, index) => <li key={item}><b aria-hidden="true">02.{index + 1}</b><LangText text={item} /></li>)}</ol>
+              <span className="chart-field-label">เรื่องที่ครอบคลุม</span>
+              <ol className="chart-orders">{site.scopeLabels.map((item, index) => <li key={item}><b aria-hidden="true">02.{index + 1}</b><LangText text={item} /></li>)}</ol>
             </div>
-            <div className="chart-field"><span className="chart-field-label">สิ่งที่ต้อง build</span><p><LangText text={site.asset} /></p></div>
-            <div className="chart-field"><span className="chart-field-label">fit ตอนนี้</span><p><LangText text={site.fit} /></p></div>
+            <div className="chart-field"><span className="chart-field-label">สิ่งที่จะได้</span><p><LangText text={pseoService.deliverables.join(' · ')} /></p></div>
+            <div className="chart-field"><span className="chart-field-label">ตอนนี้</span><p><LangText text={site.fit} /></p></div>
           </div>
         </ChartTab>
 
         <PulseLine />
 
         <ChartTab tab={3} id="flow" labelledBy="flow-title" className="flow-section chart-tab-flow">
-          <h2 id="flow-title">ขั้นตอนทำงาน</h2>
+          <h2 id="flow-title">เริ่มอย่างไร</h2>
           <FlowDiagram spec={serviceFlow} ariaLabel={`${site.offer}: ${pseoService.workflow.join(' → ')}`} />
         </ChartTab>
 
@@ -110,12 +110,12 @@ export default function HomePage() {
         <section id="readiness" className="chart-review" aria-labelledby="readiness-title">
           <p className="chart-review-tag" aria-hidden="true">REVIEW BOUNDARY</p>
           <div className="chart-review-grid">
-            <div><h2 id="readiness-title">สถานะที่พูดได้ตรง ๆ</h2><p>หน้านี้เป็นตัวอย่างแนวคิดบริการ ยังไม่มีแบบฟอร์มรับงานและไม่เก็บข้อมูลลูกค้า</p></div>
+            <div><h2 id="readiness-title">ตอนนี้เปิดรับงานหรือยัง</h2><p>หน้านี้เป็นตัวอย่างแนวคิดบริการ ยังไม่มีแบบฟอร์มรับงานและไม่เก็บข้อมูลลูกค้า</p></div>
             <div className="readiness-note"><strong>{readiness.label}</strong><p>{readiness.note}</p>{/* No inquiry call to action until the readiness gate opens intake (AGENTS.md); point to the portfolio instead. */}<a className="readiness-link" href={portfolioHref}>ดูทั้ง 14 กลุ่มงาน <span aria-hidden="true">↗</span></a></div>
           </div>
         </section>
 
-        <footer className="site-footer chart-footer"><span>SE / {site.name} · CHART {pad(site.number)}</span><span>ตัวอย่างบริการ · ไม่มีชื่อหรือผลงานลูกค้า</span><SiteLinks /></footer>
+        <footer className="site-footer chart-footer"><span>{site.name}</span><span>ตัวอย่างบริการ · ไม่มีชื่อหรือผลงานลูกค้า</span><SiteLinks /></footer>
       </main>
     </div>
   );
