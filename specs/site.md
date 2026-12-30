@@ -37,7 +37,7 @@ tests already hold; it adds no new promise. A named test checks the main part of
 ### AC-05 No data collected
 
 - **Given / when:** A visitor looks for a way to send data.
-- **Then:** This site has no form and stores nothing, and the page says how matters stand; where it takes inquiries, one link leads out to the approved form.
+- **Then:** This site has no form, and asks for and keeps no customer data.
 - **Checked by:**
   - `tests/home.test.tsx`: "renders the agency promise, offer, scope and the no-lead-form notice"
   - `tests/home.test.tsx`: "lists the one service card and says there is no inquiry intake"
@@ -74,7 +74,7 @@ tests already hold; it adds no new promise. A named test checks the main part of
 ### AC-09 Error reports
 
 - **Given / when:** The page fails in a browser.
-- **Then:** With no Sentry address nothing is sent. With one, only errors go out, and user, request data, breadcrumbs and query strings in addresses are removed first. Free text inside an error message is not searched for personal data, so messages must not contain any.
+- **Then:** With no Sentry address nothing is sent. With one, user, request data, breadcrumbs and query strings in addresses are removed from each error before it goes out. The SDK's own session and delivery reports do not pass this filter. Free text inside an error message is not searched for personal data, so messages must not contain any.
 - **Checked by:**
   - `tests/sentry.test.ts`: "Sentry stays disabled when no DSN is configured"
   - `tests/sentry.test.ts`: "Sentry reports errors only: no PII, tracing, trace headers or breadcrumbs"
